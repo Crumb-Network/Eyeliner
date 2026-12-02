@@ -116,6 +116,7 @@ public final class StyleSheet {
                 Map.entry("soundvolume", "0.6"),
                 Map.entry("soundpitch", "1")
         ), Set.of("onclick", "onleftclick", "onrightclick", "sound", "soundvolume", "soundpitch"));
+        registerTag("div", Map.of(), Set.of());
         registerTag("text", Map.of(), Set.of());
         registerTag("sprite", Map.ofEntries(
                 Map.entry("item", "minecraft:barrier"),

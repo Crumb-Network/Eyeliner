@@ -49,6 +49,7 @@ A complete showcase of every feature is in [`src/main/resources/example.eyeliner
   - [`<text>`](#text)
   - [`<button>`](#button)
   - [`<sprite>`](#sprite)
+  - [`<div>`](#div)
 - [Common attributes](#common-attributes)
 - [Layout](#layout)
 - [Backgrounds, borders and rounded corners](#backgrounds-borders-and-rounded-corners)
@@ -115,7 +116,8 @@ The syntax is close to HTML/XML:
 
 | Element    | May contain                    |
 |------------|--------------------------------|
-| `<screen>` | `<text>`, `<button>`, `<sprite>` |
+| `<screen>` | `<text>`, `<button>`, `<sprite>`, `<div>` |
+| `<div>`    | `<text>`, `<button>`, `<sprite>`, `<div>` |
 | `<button>` | `<text>`, `<sprite>`           |
 | `<text>`   | MiniMessage text only          |
 | `<sprite>` | nothing                        |
@@ -247,6 +249,25 @@ An item, rendered like in an inventory slot. Block items appear as small 3D bloc
 | `size`    | `0.25`              | Edge length in blocks. On a sprite, `size` means this, not the font size             |
 | `glint`   | `false`             | Adds the enchantment glint                                                          |
 
+### `<div>`
+
+A plain container for grouping elements. Its main use is a row inside a column, for example two buttons next to
+each other:
+
+```html
+<div direction="row" width="85%" gap="0.1">
+    <button onClick="shop" width="48%">Shop</button>
+    <button onClick="quests" width="48%">Quests</button>
+</div>
+```
+
+A `<div>` has no attributes of its own and no defaults beyond the global ones: `direction="column"`, no padding,
+no gap and a transparent background. All [common attributes](#common-attributes) work, so it can have a background,
+border and rounded corners too. Divs can be nested.
+
+Percentages inside a row refer to the div's content box and don't account for `gap`: two `width="50%"`
+children plus a gap are wider than the div and overflow it by the gap. Leave room for it, e.g. `width="48%"`.
+
 ---
 
 ## Common attributes
@@ -314,7 +335,7 @@ The more specific attribute wins regardless of order: `padding="0.1" pl="0.3"` g
 
 Eyeliner uses a simplified flexbox model.
 
-- **Containers** (`<screen>`, `<button>`) place their children one after another, in a column or a row
+- **Containers** (`<screen>`, `<div>`, `<button>`) place their children one after another, in a column or a row
   (`direction`), with `gap` between them.
 - **`align`** positions children horizontally and **`valign`** vertically, in both directions.
   For example, a column with `align="center"` centers every child horizontally; a row with `align="right"`

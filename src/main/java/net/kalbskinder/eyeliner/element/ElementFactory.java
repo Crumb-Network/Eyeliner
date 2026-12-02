@@ -32,8 +32,10 @@ public final class ElementFactory {
 
     public ElementFactory(StyleSheet styleSheet) {
         this.styleSheet = styleSheet;
-        register("screen", Set.of("text", "button", "sprite"),
+        register("screen", Set.of("text", "button", "sprite", "div"),
                 (node, style, children) -> new ScreenElement(id(node), style, children));
+        register("div", Set.of("text", "button", "sprite", "div"),
+                (node, style, children) -> new DivElement(id(node), style, children));
         register("button", Set.of("text", "sprite"),
                 (node, style, children) -> new ButtonElement(id(node), style, children));
         register("text", Set.of(),
